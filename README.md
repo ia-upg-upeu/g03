@@ -6,7 +6,7 @@
 | **Integrantes** | Edwar Abril Saire Peralta (Edwar-2026) |
 | **Cliente** | Docentes y estudiantes de primer año de ingeniería en cursos introductorios de programación y algoritmos (como Principios de Algoritmos / Fundamentos de Programación), donde PSeInt se utiliza para construir lógica algorítmica en pseudocódigo antes de pasar a un lenguaje formal. |
 | **Modalidad** | texto |
-| **Estado** | CP1 ☑ · CP2 ☐ · Artículo ☐ · CP3 ☐ · CP4 ☐ · Final ☐ |
+| **Estado** | CP1 ☑ · CP2 ☑ · Artículo ☐ · CP3 ☐ · CP4 ☐ · Final ☐ |
 
 ## 1. Problema y cliente (CP1)
 
@@ -65,15 +65,22 @@ Arquitectura de Agente Único Especializado (Agente Generador) —sin capa RAG�
 - **Qué reproducimos o adaptamos:** Se utilizarán y adaptarán: Cuantización NormalFloat4 (NF4), que congela los pesos del modelo base en 4 bits para reducir drásticamente el consumo de VRAM; Doble Cuantización (Double Quantization), que cuantiza las constantes de cuantización para ahorrar memoria adicional; y Adaptadores de Bajo Rango (LoRA), que entrenan matrices adaptadoras ligeras sobre las capas lineales del transformador manteniendo fijos los pesos originales. Este artículo es el mismo que se expondrá en la actividad del 20/12/2026 y se somete a validación en este CP1; permite adaptar un modelo de 7.61B parámetros con bajo consumo de memoria en GPU orientando la salida hacia la estructura y sintaxis de Pseudocodigo para el tema PARA sin reentrenar todo el modelo.
 
 ## 3. Datos (CP2)
-> Fuente, licencia, tamaño, partición (entrenamiento/validación/prueba), preprocesamiento y riesgos (privacidad, sesgos).
-> **Los datos completos no van al repositorio**: dejen aquí el enlace y las instrucciones de descarga (ver `data/README.md`).
+
+- **Fuente y licencia:** Corpus propio de 60 ejercicios de programación en pseudocódigo en español centrados en la estructura repetitiva `PARA` (`Para ... Hasta ... Hacer ... FinPara`), bajo licencia Apache 2.0.
+- **Tamaño y partición:** 60 ejercicios en total, divididos en 48 de entrenamiento (80 %) y 12 de prueba (20 %). Subconjunto de validación y control formal de fuga de datos aún por definir.
+- **Preprocesamiento:** Normalización de enunciados y soluciones de referencia en pseudocódigo en español, separación entre enunciado y solución, verificación de estructura `PARA` y depuración de referencias externas antes de evaluar.
+- **Riesgos:** No se incluyen datos personales de estudiantes. Puede existir sesgo temático o de redacción según el reparto de contextos y el nivel de coincidencia literal en métricas automáticas.
+- **Acceso y descarga:** Los archivos completos y archivos generados se alojan en Google Drive: https://drive.google.com/drive/folders/1ns5l9xKjCM2XndmIkQ-kPdSpotm3ii3e?usp=drive_link. Las instrucciones detalladas de descarga se indican en `data/README.md`. Al repositorio se suben el `README.md`, `data/README.md`, el código/notebooks y los archivos ligeros de prueba o resultados.
 
 ## 4. Línea base (CP2)
-> Modelo preentrenado elegido (enlace en Hugging Face u otro), cómo se evaluó sin ajuste y resultados.
 
-| Modelo | Métrica 1 | Métrica 2 | Observaciones |
+- **Modelo preentrenado elegido:** `Qwen/Qwen2.5-Coder-7B-Instruct` sin ajuste fino (sin adaptador QLoRA), ejecutado con `huggingface-hub>=0.25.0,<2.0`, `transformers`, `accelerate` y `bitsandbytes`.
+- **Cómo se evaluó sin ajuste:** Evaluación *zero-shot* sobre los 12 ejercicios de prueba, guardando las salidas generadas en el Drive (https://drive.google.com/drive/folders/1ns5l9xKjCM2XndmIkQ-kPdSpotm3ii3e?usp=drive_link) y comparándolas frente a la referencia con métricas continuas en `[0.0, 1.0]` (`qwen_formato`, lógica de generación y `test_logica`).
+- **Resultados de la línea base:** El formato estricto (`qwen_formato`) obtiene `0.0` sin ajuste fino. La lógica continua de las salidas generadas se ubica entre `0.5833` y `1.0000`, frente a `0.8333`–`0.9167` en `test_logica` (reflejando el límite de coincidencia literal de reglas/metadatos en la métrica automática y la necesidad de validar lógica con criterio humano).
+
+| Modelo | Formato (`qwen_formato`) | Lógica continua (`[0.0, 1.0]`) | Observaciones |
 |---|---|---|---|
-| <modelo base> | | | |
+| `Qwen/Qwen2.5-Coder-7B-Instruct` (sin QLoRA) | `0.0` | `0.5833` – `1.0000` (ref.: `0.8333` – `0.9167`) | Evaluado en 12 ejercicios de prueba; archivos generados en Drive; requiere QLoRA y validación para cumplir formato y consistencia. |
 
 ## 5. Mejora sobre la línea base (CP3)
 > Contribución de ajuste o mejora **acordada con el profesor**. No tiene que ser LoRA: puede ser ajuste fino (completo o eficiente), ingeniería de prompts, RAG, aumento o curaduría de datos, destilación, cambio de arquitectura u otra propuesta justificada. Describan qué hicieron, los parámetros principales y la comparación con la línea base. Detalles en `docs/experiments.md`.
