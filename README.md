@@ -83,14 +83,42 @@ Arquitectura de Agente Único Especializado (Agente Generador) —sin capa RAG�
 | `Qwen/Qwen2.5-Coder-7B-Instruct` (sin QLoRA) | `0.0` | `0.5833` – `1.0000` (ref.: `0.8333` – `0.9167`) | Evaluado en 12 ejercicios de prueba; archivos generados en Drive; requiere QLoRA y validación para cumplir formato y consistencia. |
 
 ## 5. Mejora sobre la línea base (CP3)
-> Contribución de ajuste o mejora **acordada con el profesor**. No tiene que ser LoRA: puede ser ajuste fino (completo o eficiente), ingeniería de prompts, RAG, aumento o curaduría de datos, destilación, cambio de arquitectura u otra propuesta justificada. Describan qué hicieron, los parámetros principales y la comparación con la línea base. Detalles en `docs/experiments.md`.
+## 5. Mejora sobre la línea base (CP3)
 
-- **Mejora acordada:** <descripción y fecha del acuerdo con el profesor>
+- **Mejora acordada:** Ajuste fino eficiente mediante un adaptador **QLoRA** (cuantización en 4 bits NF4 con doble cuantización) acoplado al modelo base `Qwen2.5-Coder-7B-Instruct` para la generación de algoritmos en pseudocódigo en español, entrenado sobre 40 ejercicios y validado en 8 (`SEED = 42`, 3 épocas). **Fecha de avance:** 15/12/2026.
+- **Descripción y parámetros principales:** Se aplicó aprendizaje supervisado usando la plantilla de chat de Qwen sobre enunciados estructurados por nivel (`B`, `I`, `A`), patrón algorítmico (`PARA`, contadores, acumuladores, condicionales) y parámetros contextuales. El entrenamiento y la evaluación se ejecutaron en Google Colab sobre los 12 ejercicios de prueba (`B04`–`A19`), comparando el dataset original (`Original`), la línea base sin ajustar (`QwenBase`) y el modelo ajustado (`QwenQLoRA`).
+- **Repositorio del adaptador entrenado (Google Drive):** Debido a que el paquete del adaptador QLoRA pesa **142 MB** y supera el límite máximo de 100 MB por archivo permitido en GitHub, los pesos completos del adaptador se encuentran alojados para su descarga y revisión en Google Drive:
+  - 🔗 [Carpeta del Adaptador QLoRA en Google Drive](https://drive.google.com/drive/folders/1ns5l9xKjCM2XndmIkQ-kPdSpotm3ii3e?usp=drive_link)
+- **Artefactos subidos en este repositorio:**
+  - Cuaderno de entrenamiento y evaluación: `src/project/3_ModeloFinal.ipynb`
+  - Salidas generadas (12 casos de prueba): `src/project/qwen_qlora_generados_12.json`
+  - Tabla comparativa en CSV: `src/project/tabla_comparativa_prueba_12.csv`
+  - Análisis crítico del artículo base (Dettmers et al., 2023): `docs/Analisis Critico del Articulo Base - QLora.docx`
 
-| Modelo / versión | Métrica 1 | Métrica 2 | Δ vs. línea base |
+### Resumen comparativo frente a la línea base
+
+| Modelo / versión | Métrica 1 (Formato) | Métrica 2 (Lógica) | Δ vs. línea base |
 |---|---|---|---|
-| Línea base | | | |
-| Con la mejora | | | |
+| Línea base (`Qwen2.5-Coder-7B-Instruct`) | 0.0000 | 0.9118 | — |
+| Con la mejora (`Qwen + Adaptador QLoRA`) | 0.5833 | 0.8438 | Formato: **+0.5833** / Lógica: **-0.0680** |
+
+### Resultados detallados por ejercicio de prueba (12 casos)
+
+| ID | Nivel | Formato_Original | Logica_Original | Formato_QwenBase | Logica_QwenBase | Formato_QwenQLoRA | Logica_QwenQLoRA |
+|---|---|---|---|---|---|---|---|
+| B04 | B | 1 | 0.9167 | 0 | 1 | 0 | 0.8334 |
+| B09 | B | 1 | 0.9167 | 0 | 0.9167 | 0 | 0.8333 |
+| B14 | B | 1 | 0.8333 | 0 | 1 | 0 | 0.9167 |
+| B19 | B | 1 | 0.8333 | 0 | 0.5833 | 0 | 0.5833 |
+| I04 | I | 1 | 0.9167 | 0 | 1 | 1 | 0.9167 |
+| I08 | I | 1 | 0.8333 | 0 | 0.875 | 1 | 0.9167 |
+| I14 | I | 1 | 0.9167 | 0 | 0.9167 | 1 | 0.8333 |
+| I19 | I | 1 | 0.9167 | 0 | 0.8333 | 1 | 0.75 |
+| A04 | A | 1 | 0.9167 | 0 | 0.95 | 1 | 0.9167 |
+| A08 | A | 1 | 0.9167 | 0 | 0.95 | 1 | 0.7917 |
+| A14 | A | 1 | 0.9167 | 0 | 1 | 1 | 0.9167 |
+| A19 | A | 1 | 0.9167 | 0 | 0.9167 | 0 | 0.9167 |
+| **PROMEDIO (12)** | **-** | **1** | **0.8959** | **0** | **0.9118** | **0.5833** | **0.8438** |
 
 ## 6. Aplicación con LLM/VLM: RAG y/o agentes (CP4)
 > Arquitectura (diagrama), componentes, herramientas del agente, fuente de documentos del RAG y ejemplos de uso.
