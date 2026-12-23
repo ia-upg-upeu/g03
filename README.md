@@ -83,7 +83,6 @@ Arquitectura de Agente Único Especializado (Agente Generador) —sin capa RAG�
 | `Qwen/Qwen2.5-Coder-7B-Instruct` (sin QLoRA) | `0.0` | `0.5833` – `1.0000` (ref.: `0.8333` – `0.9167`) | Evaluado en 12 ejercicios de prueba; archivos generados en Drive; requiere QLoRA y validación para cumplir formato y consistencia. |
 
 ## 5. Mejora sobre la línea base (CP3)
-## 5. Mejora sobre la línea base (CP3)
 
 - **Mejora acordada:** Ajuste fino eficiente mediante un adaptador **QLoRA** (cuantización en 4 bits NF4 con doble cuantización) acoplado al modelo base `Qwen2.5-Coder-7B-Instruct` para la generación de algoritmos en pseudocódigo en español, entrenado sobre 40 ejercicios y validado en 8 (`SEED = 42`, 3 épocas). **Fecha de avance:** 15/12/2026.
 - **Descripción y parámetros principales:** Se aplicó aprendizaje supervisado usando la plantilla de chat de Qwen sobre enunciados estructurados por nivel (`B`, `I`, `A`), patrón algorítmico (`PARA`, contadores, acumuladores, condicionales) y parámetros contextuales. El entrenamiento y la evaluación se ejecutaron en Google Colab sobre los 12 ejercicios de prueba (`B04`–`A19`), comparando el dataset original (`Original`), la línea base sin ajustar (`QwenBase`) y el modelo ajustado (`QwenQLoRA`).
@@ -119,6 +118,10 @@ Arquitectura de Agente Único Especializado (Agente Generador) —sin capa RAG�
 | A14 | A | 1 | 0.9167 | 0 | 1 | 1 | 0.9167 |
 | A19 | A | 1 | 0.9167 | 0 | 0.9167 | 0 | 0.9167 |
 | **PROMEDIO (12)** | **-** | **1** | **0.8959** | **0** | **0.9118** | **0.5833** | **0.8438** |
+
+### Nota:Estado del avance (Qwen + QLoRA)
+- El avance de Qwen + QLoRA en esta rama (`cp3`) se mantiene **sin cambios en código ni resultados** respecto a lo subido la semana pasada.
+- **Presentación:** domingo 27.
 
 ## 6. Aplicación con LLM/VLM: RAG y/o agentes (CP4)
 > Arquitectura (diagrama), componentes, herramientas del agente, fuente de documentos del RAG y ejemplos de uso.
