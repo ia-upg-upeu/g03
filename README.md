@@ -6,7 +6,7 @@
 | **Integrantes** | Edwar Abril Saire Peralta (Edwar-2026) |
 | **Cliente** | Docentes y estudiantes de primer año de ingeniería en cursos introductorios de programación y algoritmos (como Principios de Algoritmos / Fundamentos de Programación), donde PSeInt se utiliza para construir lógica algorítmica en pseudocódigo antes de pasar a un lenguaje formal. |
 | **Modalidad** | texto |
-| **Estado** | CP1 ☑ · CP2 ☑ · Artículo ☐ · CP3 ☐ · CP4 ☐ · Final ☐ |
+| **Estado** | CP1 ☑ · CP2 ☑ · Artículo ☑ · CP3 ☑ · CP4 ☐ · Final ☐ |
 
 ## 1. Problema y cliente (CP1)
 
