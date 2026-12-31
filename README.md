@@ -6,7 +6,7 @@
 | **Integrantes** | Edwar Abril Saire Peralta (Edwar-2026) |
 | **Cliente** | Docentes y estudiantes de primer año de ingeniería en cursos introductorios de programación y algoritmos (como Principios de Algoritmos / Fundamentos de Programación), donde PSeInt se utiliza para construir lógica algorítmica en pseudocódigo antes de pasar a un lenguaje formal. |
 | **Modalidad** | texto |
-| **Estado** | CP1 ☑ · CP2 ☑ · Artículo ☑ · CP3 ☑ · CP4 ☐ · Final ☐ |
+| **Estado** | CP1 ☑ · CP2 ☑ · Artículo ☑ · CP3 ☑ · CP4 ☑ · Final ☐ |
 
 ## 1. Problema y cliente (CP1)
 
@@ -124,15 +124,21 @@ Arquitectura de Agente Único Especializado (Agente Generador) —sin capa RAG�
 - **Presentación:** domingo 27.
 
 ## 6. Aplicación con LLM/VLM: RAG y/o agentes (CP4)
-> Arquitectura (diagrama), componentes, herramientas del agente, fuente de documentos del RAG y ejemplos de uso.
-
-```
-usuario → app/ → recuperador (RAG) → LLM/VLM → respuesta
-                   └→ herramientas del agente
-```
+- **Componentes:** Interfaz en Gradio (`app/`), recuperador RAG sobre `reglas_rag.txt`, modelo base `Qwen/Qwen2.5-Coder-7B-Instruct` (7.61B, 4-bit `NF4`) y adaptador QLoRA `adaptador_qwen_qlora` (~142 MB desde Google Drive).
+- **Herramientas del agente:** Ninguna; no se usan agentes autónomos ni herramientas externas en `cp4` (flujo acotado a RAG + QLoRA).
+- **Fuente de documentos del RAG:** `reglas_rag.txt` (reglas de sintaxis, estructura y restricciones de pseudocódigo en español).
+- **Ejemplos de uso:** Generación de ejercicios y soluciones con bucle `PARA`; consultas de nivel básico buscando evitar condicionales o anidamiento.
 
 ## 7. Resultados, riesgos y limitaciones (Final)
 > Resultados finales, análisis de errores, riesgos éticos y de seguridad (privacidad, alucinaciones, sesgos) y limitaciones.
+
+- **Resultados finales:** Integración funcional en Gradio de `Qwen2.5-Coder-7B-Instruct` (4-bit `NF4`), `adaptador_qwen_qlora` y `reglas_rag.txt`. Sin mejora consistente con RAG y con contradicciones en ejercicios básicos (`PARA`), donde persisten condicionales o anidamiento pese a la prohibición recuperada.
+- **Análisis de errores:** Supremacía de los pesos de QLoRA sobre las restricciones en contexto por sesgo estructural del dataset (~66% de ejemplos `PARA` en niveles intermedio y avanzado incluyen condicionales). Reentrenar rebalanceando a 50% básico (sin condicionales ni anidamiento), 25% intermedio y 25% avanzado; en la próxima sesión con GPU, medir lógica/formato y separar fallos de recuperación vs. generación (evaluando validador determinista o reintento controlado).
+- **Riesgos éticos y de seguridad:**
+  - **Privacidad:** Dataset académico/sintético sin datos personales; no ingresar información sensible si Gradio se expone con `share=True`.
+  - **Alucinaciones:** Contradicciones frente a reglas de nivel básico o errores lógicos en pseudocódigo aun con `reglas_rag.txt`.
+  - **Sesgos:** Sesgo de distribución (~66% con condicionales) y patrones del preentrenamiento del modelo base.
+- **Limitaciones:** Evaluación cuantitativa formal pendiente en el avance final del proyecto; descarga/cuantización del modelo base y acoplamiento del adaptador por sesión; el RAG por sí solo no resuelve conflictos directos frente a los pesos ajustados por QLoRA.
 
 ## 8. Cómo ejecutar
 ```bash
