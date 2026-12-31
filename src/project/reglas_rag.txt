@@ -1,0 +1,45 @@
+[CONTEXTO_ESTUDIANTE]
+- Público objetivo: estudiantes universitarios de carreras de ingeniería, primer semestre (primer año / primer ciclo).
+- Variables de entrada del piloto: edad (16 a 20 años, con predominio de 17), pasatiempo, materia y nivel (basico, intermedio, avanzado).
+- Catálogo de pasatiempos (7): videojuegos, escuchar música, cocinar, leer, series o películas, salir con amigos, dibujar.
+- Catálogo de materias (9): Matemáticas, Física, Química, Biología, Historia, Lenguaje, Arte, Economía, Informática.
+- Separar el contexto cotidiano del estudiante de la lógica algorítmica para no repetir tríos (pasatiempo, materia, edad) ni sesgar el ciclo Para.
+
+[REGLAS_GENERALES]
+- Idioma: Español en todo el algoritmo (palabras clave, identificadores, mensajes de Escribir, tipos y comentarios).
+- Alcance: Generación de algoritmos en pseudocódigo (NO evaluación automática, NO intentos, NO tiempos, NO pistas).
+- Estructuras permitidas: programación secuencial, estructuras condicionales (Si / SiNo, incluidos Si anidados) y bucles Para.
+- Estructuras prohibidas: arreglos/vectores/matrices, funciones o procedimientos externos, bucles Mientras o Repetir-Hasta, punteros o clases, estructura Segun/Caso y sentencias de ruptura como Salir o Interrumpir.
+
+[SECUENCIAL]
+- Todo algoritmo inicia con Algoritmo <NombreEnEspanol> y cierra con FinAlgoritmo.
+- Declarar todas las variables al inicio con Definir <vars> Como <Tipo> (Entero, Real, Caracter, Cadena, Logico).
+- Usar nombres de variables descriptivos y significativos acordes al dominio del problema.
+- Entrada con Leer y salida con Escribir; asignación con <-.
+
+[CONDICIONALES]
+- Formato: Si <condicion> Entonces ... [SiNo ...] FinSi.
+- Se permiten condicionales anidados (Si dentro de Si o SiNo) cuando la lógica del problema lo requiera.
+- Usar indentación consistente (2 o 4 espacios) en cada nivel de anidamiento y cerrar cada bloque con su propio FinSi.
+
+[BUCLE_PARA]
+- Formato: Para <variable> <- <inicio> Hasta <fin> [Con Paso <paso>] Hacer ... FinPara.
+- Inicializar contadores y acumuladores en 0 (o 1 si es multiplicación) antes de entrar al ciclo.
+- Verificar que el contador avance hacia el límite para no generar ciclos lógicos inválidos (ascendente, descendente, paso > 1, factor o series).
+- Prohibido anidar bloques Para (nunca colocar un Para dentro de otro Para ni omitir su FinPara).
+
+[NIVELES_DIFICULTAD]
+- Nivel básico: UN SOLO ciclo Para (sin anidar) con contadores y/o acumuladores; PROHIBIDO usar condicionales (Si, SiNo, FinSi) dentro o fuera del bucle, y PROHIBIDO usar Segun o Salir.
+- Nivel intermedio: UN SOLO ciclo Para (sin anidar) con condicional simple (Si ... Entonces ... FinSi) o doble (Si ... Entonces ... SiNo ... FinSi) para filtrar, clasificar o actualizar contadores/acumuladores; PROHIBIDO usar Segun, Salir o Para anidados.
+- Nivel avanzado: UN SOLO ciclo Para (sin anidar) con condicional anidado (Si dentro de Si o SiNo) para cubrir 3 o más tramos, doble criterio, bonos/penalizaciones o clasificaciones mixtas; PROHIBIDO usar Segun, Salir o Para anidados.
+
+[EXPRESIONES_Y_BORDE]
+- Usar operadores lógicos en español (Y, O, NO) y paréntesis explícitos en cálculos o condiciones compuestas.
+- Proteger divisiones cuando exista riesgo de divisor cero o conjunto vacío (en nivel básico, sin usar Si, calcular con denominador garantizado distinto de cero por diseño del problema).
+- No reutilizar el nombre del algoritmo como variable ni cambiar el tipo de un acumulador a mitad del flujo.
+- Entregar únicamente el pseudocódigo en español, sin traducirlo a Python, Java o C++.
+
+[CALCULOS_DIDACTICOS]
+- Separar cálculos largos o compuestos en variables intermedias con nombres claros (por ejemplo: bono <- 0.5 * sueldo, descuento <- 0.1 * sueldo, sueldoNeto <- sueldo + bono - descuento).
+- Nunca escribir porcentajes con el símbolo % dentro de fórmulas o expresiones; convertirlos a decimal (ej. 0.5) o fracción explícita (ej. 50 / 100).
+- Coherencia por variable destino: cuando el resultado de un cálculo sea Real (por ejemplo promedio, total, monto o bono en un dominio con decimales), declarar también como Real el acumulador, las variables intermedias y las entradas numéricas asociadas a ese cálculo, manteniendo como Entero solo el contador del ciclo Para.
